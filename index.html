@@ -22,39 +22,42 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
 
-    /* Header */
     header {
       background: #0f172a; color: #fff; padding: 12px 18px;
       position: sticky; top: 0; z-index: 100;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
-    .brand { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .brand { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .conn-pill {
-      font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; font-weight: 600;
-      background: rgba(255,255,255,0.12); color: #fde047;
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; font-weight: 700;
+      background: rgba(250, 204, 21, 0.2); color: #fde047;
     }
     .conn-pill.online { background: rgba(22, 163, 74, 0.25); color: #86efac; }
+    .conn-pill.error { background: rgba(220, 38, 38, 0.3); color: #fca5a5; }
 
     .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
       background: rgba(255,255,255,0.1); color: #fff; border: none;
       padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
-      transition: 0.2s;
     }
     .nav-btn.active { background: var(--primary); }
-    .nav-btn:hover:not(.active) { background: rgba(255,255,255,0.2); }
 
     .container { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Stol paneli */
+    .error-banner {
+      background: #fef2f2; border: 2px solid var(--red); color: #991b1b;
+      padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
+      font-weight: 600; font-size: 0.92rem; display: none;
+    }
+    .error-banner.show { display: block; }
+
     .table-bar {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 14px 16px; margin-bottom: 16px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .table-badge {
       background: #ffedd5; color: var(--primary-dark);
@@ -63,9 +66,7 @@
     .call-waiter-btn {
       background: #fef2f2; color: var(--red); border: 1px solid #fecaca;
       padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
-      transition: 0.2s;
     }
-    .call-waiter-btn:hover { background: #fee2e2; }
     .call-waiter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     select, input[type="text"] {
@@ -73,7 +74,6 @@
       font-size: 0.92rem; background: #fff;
     }
 
-    /* Kategoriyalar */
     .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .cat-btn {
       background: #fff; border: 1px solid var(--border); padding: 8px 16px;
@@ -81,14 +81,10 @@
     }
     .cat-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
-    /* Menyu */
-    .menu-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
     .menu-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .menu-top { display: flex; gap: 12px; align-items: flex-start; }
     .emoji {
@@ -109,9 +105,7 @@
       background: var(--primary); color: #fff; border: none; padding: 8px 14px;
       border-radius: 8px; font-weight: 600; cursor: pointer;
     }
-    .btn-add:hover { background: var(--primary-dark); }
 
-    /* Mijozning faol buyurtmalari */
     .my-orders { margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
     .status-card {
       background: var(--card); border-left: 5px solid var(--blue); border-radius: 12px;
@@ -129,7 +123,6 @@
     .step.done { background: #dcfce7; color: #166534; }
     .step.current { background: var(--primary); color: #fff; }
 
-    /* Savatcha */
     .cart-bar {
       position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff;
       padding: 14px 20px; display: none; align-items: center; justify-content: space-between;
@@ -141,7 +134,6 @@
       border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
 
-    /* Oshxona / Ofitsiant (KDS) */
     .kds-toolbar {
       background: #fff; border: 1px solid var(--border); border-radius: 12px;
       padding: 14px 16px; margin-bottom: 16px;
@@ -152,13 +144,11 @@
       background: #f8fafc; border: 1px solid var(--border); color: var(--text);
       padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.86rem;
     }
-    .btn-tool:hover { background: #e2e8f0; }
     .btn-clear {
       background: #fee2e2; color: var(--red); border: 1px solid #fecaca;
       padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.86rem;
     }
 
-    /* Bulut sozlamalari paneli */
     .cloud-box {
       background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
       padding: 14px 16px; margin-bottom: 16px; display: none;
@@ -167,21 +157,18 @@
     .cloud-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .cloud-row input { flex: 1; min-width: 240px; }
 
-    /* Ofitsiant chaqiruvlari */
     .calls-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
     .call-alert {
       background: #fef2f2; border: 2px solid var(--red); border-radius: 12px;
       padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      animation: pulseRed 1.5s infinite;
     }
 
     .kds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
     .order-card {
       background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--blue);
       border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
-    .order-card.new-highlight { animation: pulseNew 1.6s infinite; border-color: var(--blue); }
+    .order-card.new-highlight { animation: pulseNew 1.5s infinite; border-color: var(--blue); }
     .order-card.preparing { border-top-color: var(--amber); }
     .order-card.ready { border-top-color: var(--green); }
     .order-card.delivered { border-top-color: var(--muted); opacity: 0.6; }
@@ -190,19 +177,12 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
       50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
     }
-    @keyframes pulseRed {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
-    }
 
     .order-summary {
       font-size: 1.08rem; font-weight: 800; background: #f8fafc;
       padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
     }
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .badge.new { background: #dbeafe; color: #1d4ed8; }
     .badge.preparing { background: #fef3c7; color: #b45309; }
     .badge.ready { background: #dcfce7; color: #15803d; }
@@ -216,7 +196,6 @@
     .btn-ready { background: var(--green); }
     .btn-done { background: #475569; }
 
-    /* Toast bildirishnomalar */
     .toast-wrap {
       position: fixed; top: 70px; right: 16px; z-index: 999;
       display: flex; flex-direction: column; gap: 10px; max-width: 350px;
@@ -224,15 +203,10 @@
     .toast {
       background: #0f172a; color: #fff; border-left: 5px solid var(--green);
       padding: 14px 16px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      font-size: 0.92rem; line-height: 1.4; animation: slideIn 0.25s ease;
+      font-size: 0.92rem; line-height: 1.4;
     }
     .toast.alert { border-left-color: var(--red); }
-    @keyframes slideIn {
-      from { transform: translateX(110%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
 
-    /* QR kodlar */
     .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
     .qr-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -248,7 +222,7 @@
 <header>
   <div class="brand">
     🍽️ QR-Restoran
-    <span class="conn-pill" id="connStatus">🟡 Lokal rejim</span>
+    <span class="conn-pill" id="connStatus">🟡 Tekshirilmoqda...</span>
   </div>
   <div class="nav-tabs">
     <button class="nav-btn active" onclick="switchView('menu')">📱 Mijoz Menyusi</button>
@@ -260,6 +234,8 @@
 <div class="toast-wrap" id="toastWrap"></div>
 
 <div class="container">
+  <div class="error-banner" id="errorBanner"></div>
+
   <!-- 1. MIJOZ MENYUSI -->
   <section id="view-menu" class="view active">
     <div class="table-bar">
@@ -280,32 +256,28 @@
     <div class="kds-toolbar">
       <div>
         <h2 style="font-size:1.15rem;">👨‍🍳 Oshxona va Ofitsiant ekrani</h2>
-        <p style="color: var(--muted); font-size: 0.85rem;">Telefondan berilgan buyurtmalar avtomatik ovoz bilan tushadi</p>
+        <p style="color: var(--muted); font-size: 0.85rem;">Yangi buyurtmalar har 3 soniyada va jonli oqim orqali tekshiriladi</p>
       </div>
       <div class="tool-group">
-        <button class="btn-tool" onclick="enableSoundAndPush()">🔔 Ovozni yoqish / Tekshirish</button>
-        <button class="btn-tool" onclick="toggleCloudBox()">☁️ Bulut (Firebase) ulash</button>
+        <button class="btn-tool" onclick="testNotification()">🔔 Ovozni tekshirish</button>
+        <button class="btn-tool" onclick="toggleCloudBox()">☁️ Firebase ulash</button>
         <button class="btn-clear" onclick="clearOrders()">🗑️ Tozalash</button>
       </div>
     </div>
 
-    <!-- Firebase URL kiritish oynasi -->
     <div class="cloud-box" id="cloudBox">
-      <strong>☁️ Telefon va kompyuterni jonli ulash (Firebase Realtime Database)</strong>
+      <strong>☁️ Firebase Realtime Database havolasi</strong>
       <p style="font-size:0.86rem; color:#1e3a8a; margin-top:4px;">
-        Firebase Realtime Database havolangizni kiriting (masalan: <code>https://loyiha-default-rtdb.firebaseio.com</code>).
-        Saqlaganingizdan so‘ng QR-kodlar avtomatik shu bazaga ulanadi!
+        Havolani kiriting (masalan: <code>https://restaurantos-11e41-default-rtdb.firebaseio.com</code>).
+        Doimiy ishlashi uchun uni kodning <code>DEFAULT_FIREBASE_URL</code> qismiga ham yozib qo‘ying.
       </p>
       <div class="cloud-row">
-        <input type="text" id="firebaseUrlInput" placeholder="https://sizning-bazangiz-default-rtdb.firebaseio.com" />
-        <button class="btn-add" onclick="saveFirebaseUrl()">💾 Saqlash va Ulash</button>
+        <input type="text" id="firebaseUrlInput" placeholder="https://...-default-rtdb.firebaseio.com" />
+        <button class="btn-add" onclick="saveFirebaseUrl()">💾 Saqlash</button>
       </div>
     </div>
 
-    <!-- Ofitsiant chaqiruvlari -->
     <div id="callsContainer" class="calls-container"></div>
-
-    <!-- Buyurtmalar -->
     <div class="kds-grid" id="kdsGrid"></div>
   </section>
 
@@ -322,7 +294,6 @@
   </section>
 </div>
 
-<!-- Savatcha -->
 <div class="cart-bar" id="cartBar">
   <div>
     <div style="font-weight: 700; font-size: 1.02rem;" id="cartSummary">0 ta taom</div>
@@ -333,9 +304,9 @@
 
 <script>
   // =========================================================================
-  // SHU YERGA O'Z FIREBASE REALTIME DATABASE URL MANZILINGIZNI YOZIB QO'YISHINGIZ MUMKIN:
+  // SHU YERGA O'Z FIREBASE HAVOLANGIZNI YOZIB QO'YING (masalan):
+  // const DEFAULT_FIREBASE_URL = "https://restaurantos-11e41-default-rtdb.firebaseio.com";
   const DEFAULT_FIREBASE_URL = "";
-  // Misol: const DEFAULT_FIREBASE_URL = "https://restaurant-xxxxx-default-rtdb.firebaseio.com";
   // =========================================================================
 
   const MENU = [
@@ -349,54 +320,71 @@
     { id: 8, name: "Coca-Cola 1L", category: "Ichimliklar", price: 14000, emoji: "🥤", desc: "Muzdek gazlangan ichimlik" }
   ];
 
-  const STORAGE_KEY = 'qr_restoran_orders_v2';
-  const CALLS_KEY = 'qr_restoran_calls_v2';
+  const STORAGE_KEY = 'qr_restoran_orders_v3';
+  const CALLS_KEY = 'qr_restoran_calls_v3';
   const DB_STORAGE_KEY = 'qr_restoran_firebase_url';
-  const channel = new BroadcastChannel('qr_restoran_live');
+  const channel = new BroadcastChannel('qr_restoran_live_v3');
 
-  // URL parametrlarini o'qish
   const params = new URLSearchParams(window.location.search);
   let currentTable = parseInt(params.get('table')) || 5;
   let currentView = params.get('view') || 'menu';
   let activeCategory = 'Barchasi';
   let cart = {};
 
-  // Firebase bazasini aniqlash (URL param > localStorage > DEFAULT)
   let firebaseUrl = (params.get('db') || localStorage.getItem(DB_STORAGE_KEY) || DEFAULT_FIREBASE_URL || '').trim().replace(/\/+$/, '');
-  if (params.get('db')) {
-    localStorage.setItem(DB_STORAGE_KEY, firebaseUrl);
-  }
+  if (params.get('db')) localStorage.setItem(DB_STORAGE_KEY, firebaseUrl);
 
   let ordersMap = {};
   let callsMap = {};
   let knownOrderIds = new Set();
   let knownCallIds = new Set();
   let isInitialSync = true;
+  let audioCtx = null;
   let titleFlashInterval = null;
   const originalTitle = document.title;
 
   const formatPrice = (n) => n.toLocaleString('uz-UZ') + " so'm";
   const formatOrderLine = (o) => `${o.table}-stol: ${o.items.map(i => `${i.qty} ta ${i.name.toLowerCase()}`).join(', ')}`;
 
-  // --- BILDIRISHNOMALAR (OVOZ + TOAST + PUSH + TAB) ---
+  // --- OVOZ TIZIMINI BIRINCHI BOSISHDAYOQ OCHISH ---
+  function unlockAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+  document.addEventListener('click', unlockAudio, { once: true });
+
   function playChime(isUrgent = false) {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      unlockAudio();
       const notes = isUrgent ? [880, 1100, 880, 1100] : [587.33, 880, 1174.66];
       notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.value = freq;
         osc.connect(gain);
-        gain.connect(ctx.destination);
-        const start = ctx.currentTime + idx * 0.14;
-        gain.gain.setValueAtTime(0.25, start);
+        gain.connect(audioCtx.destination);
+        const start = audioCtx.currentTime + idx * 0.14;
+        gain.gain.setValueAtTime(0.3, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
         osc.start(start);
         osc.stop(start + 0.36);
       });
     } catch (e) {}
+  }
+
+  function showError(msg) {
+    const b = document.getElementById('errorBanner');
+    if (!msg) { b.classList.remove('show'); return; }
+    b.innerHTML = msg;
+    b.classList.add('show');
   }
 
   function showToast(html, isAlert = false) {
@@ -405,13 +393,7 @@
     div.className = 'toast' + (isAlert ? ' alert' : '');
     div.innerHTML = html;
     wrap.appendChild(div);
-    setTimeout(() => div.remove(), 7000);
-  }
-
-  function sendPushNotification(title, body) {
-    if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification(title, { body });
-    }
+    setTimeout(() => div.remove(), 8000);
   }
 
   function flashTabTitle(msg) {
@@ -420,37 +402,38 @@
     titleFlashInterval = setInterval(() => {
       document.title = toggle ? msg : originalTitle;
       toggle = !toggle;
-    }, 900);
+    }, 850);
     window.addEventListener('focus', () => {
       clearInterval(titleFlashInterval);
       document.title = originalTitle;
     }, { once: true });
   }
 
-  function enableSoundAndPush() {
-    playChime();
-    if ('Notification' in window && Notification.permission !== 'granted') {
-      Notification.requestPermission();
-    }
-    showToast("🔔 <strong>Ovozli bildirishnoma faol!</strong> Yangi buyurtma tushsa qo‘ng‘iroq chalinadi.");
+  function testNotification() {
+    playChime(false);
+    showToast("🔔 <strong>Ovozli bildirishnoma ishlayapti!</strong>");
   }
 
   function notifyNewOrder(order) {
     const text = formatOrderLine(order);
     playChime(false);
     showToast(`🆕 <strong>YANGI BUYURTMA!</strong><br>${text}<br><small style="color:#94a3b8">${order.time} • ${formatPrice(order.total)}</small>`);
-    sendPushNotification("🆕 Yangi buyurtma!", text);
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification("🆕 Yangi buyurtma!", { body: text });
+    }
     flashTabTitle(`🔴 YANGI: ${order.table}-stol!`);
   }
 
   function notifyWaiterCall(call) {
     playChime(true);
     showToast(`🚨 <strong>${call.table}-stol ofitsiantni chaqirmoqda!</strong>`, true);
-    sendPushNotification("🚨 Ofitsiant chaqiruvi", `${call.table}-stol sizni kutmoqda!`);
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification("🚨 Ofitsiant chaqiruvi", { body: `${call.table}-stol kutmoqda!` });
+    }
     flashTabTitle(`🚨 ${call.table}-STOL CHAQIRMOQDA!`);
   }
 
-  // --- BULUT (FIREBASE) VA LOKAL SINXRONIZATSIYA ---
+  // --- BULUT (FIREBASE) + ZAXIRA POLLING ---
   function toggleCloudBox() {
     const box = document.getElementById('cloudBox');
     box.classList.toggle('show');
@@ -468,10 +451,10 @@
     callsMap = {};
     connectRealtime();
     renderQRCodes();
-    showToast(val ? "✅ <strong>Firebase ulandi!</strong> Endi telefon va kompyuter jonli ishlaydi." : "🟡 Lokal rejimga o‘tildi.");
+    showToast(val ? "✅ <strong>Firebase saqlandi!</strong> Ulanish tekshirilmoqda..." : "🟡 Lokal rejimga o‘tildi.");
   }
 
-  function handleIncomingOrders(newMap) {
+  function syncOrdersState(newMap) {
     ordersMap = newMap || {};
     const list = Object.values(ordersMap);
 
@@ -482,7 +465,8 @@
       list.forEach(o => {
         if (!knownOrderIds.has(o.id)) {
           knownOrderIds.add(o.id);
-          if (currentView === 'kitchen') {
+          // Qaysi bo'limda bo'lishidan qat'i nazar, agar menyu sahifasi bo'lmasa yoki oshxona bo'lsa xabar beradi
+          if (currentView !== 'menu' || o.table !== currentTable) {
             notifyNewOrder(o);
           }
         }
@@ -491,7 +475,7 @@
     renderAll();
   }
 
-  function handleIncomingCalls(newCalls) {
+  function syncCallsState(newCalls) {
     callsMap = newCalls || {};
     Object.values(callsMap).forEach(c => {
       if (!knownCallIds.has(c.id)) {
@@ -504,18 +488,43 @@
     renderCalls();
   }
 
+  async function pollFirebase() {
+    if (!firebaseUrl) return;
+    const pill = document.getElementById('connStatus');
+    try {
+      const [oRes, cRes] = await Promise.all([
+        fetch(`${firebaseUrl}/orders.json`),
+        fetch(`${firebaseUrl}/calls.json`)
+      ]);
+      if (!oRes.ok) {
+        throw new Error(`Firebase ruxsat bermadi (HTTP ${oRes.status}). Rules qismida .read va .write ni true qiling!`);
+      }
+      const [oData, cData] = await Promise.all([oRes.json(), cRes.json()]);
+      pill.textContent = "🟢 Bulut ulangan (Jonli)";
+      pill.className = "conn-pill online";
+      showError("");
+      syncOrdersState(oData || {});
+      syncCallsState(cData || {});
+    } catch (err) {
+      pill.textContent = "🔴 Baza xatosi!";
+      pill.className = "conn-pill error";
+      showError(`❌ <strong>Baza bilan aloqa yo‘q:</strong> ${err.message}`);
+    }
+  }
+
   let ordersES = null;
-  let callsES = null;
+  let pollTimer = null;
 
   function connectRealtime() {
     if (ordersES) ordersES.close();
-    if (callsES) callsES.close();
+    if (pollTimer) clearInterval(pollTimer);
 
     const pill = document.getElementById('connStatus');
 
     if (!firebaseUrl) {
-      pill.textContent = "🟡 Lokal rejim (Bulut ulanmagan)";
-      pill.classList.remove('online');
+      pill.textContent = "🟡 Lokal rejim (Firebase ulanmagan!)";
+      pill.className = "conn-pill";
+      showError("⚠️ <strong>Diqqat:</strong> Firebase ulanmagan! Telefondan berilgan buyurtma noutbukka o‘tishi uchun <b>Oshxona → ☁️ Firebase ulash</b> orqali baza havolasini kiriting.");
       ordersMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       callsMap = JSON.parse(localStorage.getItem(CALLS_KEY) || '{}');
       isInitialSync = false;
@@ -524,42 +533,15 @@
       return;
     }
 
-    pill.textContent = "🟢 Bulut ulangan (Jonli)";
-    pill.classList.add('online');
+    showError("");
+    // 1) Darhol yuklash va har 3 soniyada zaxira tekshiruv
+    pollFirebase();
+    pollTimer = setInterval(pollFirebase, 3000);
 
-    // Orders stream (Firebase REST EventSource)
+    // 2) Jonli oqim (EventSource)
     ordersES = new EventSource(`${firebaseUrl}/orders.json`);
-    const onOrderEvent = (e) => {
-      const payload = JSON.parse(e.data);
-      if (payload.path === '/') {
-        handleIncomingOrders(payload.data || {});
-      } else if (payload.path.startsWith('/')) {
-        const key = payload.path.slice(1);
-        const copy = { ...ordersMap };
-        if (payload.data === null) delete copy[key];
-        else copy[key] = { ...(copy[key] || {}), ...payload.data };
-        handleIncomingOrders(copy);
-      }
-    };
-    ordersES.addEventListener('put', onOrderEvent);
-    ordersES.addEventListener('patch', onOrderEvent);
-
-    // Waiter calls stream
-    callsES = new EventSource(`${firebaseUrl}/calls.json`);
-    const onCallEvent = (e) => {
-      const payload = JSON.parse(e.data);
-      if (payload.path === '/') {
-        handleIncomingCalls(payload.data || {});
-      } else if (payload.path.startsWith('/')) {
-        const key = payload.path.slice(1);
-        const copy = { ...callsMap };
-        if (payload.data === null) delete copy[key];
-        else copy[key] = payload.data;
-        handleIncomingCalls(copy);
-      }
-    };
-    callsES.addEventListener('put', onCallEvent);
-    callsES.addEventListener('patch', onCallEvent);
+    ordersES.addEventListener('put', () => pollFirebase());
+    ordersES.addEventListener('patch', () => pollFirebase());
   }
 
   async function writeOrder(order) {
@@ -568,10 +550,14 @@
     renderAll();
 
     if (firebaseUrl) {
-      await fetch(`${firebaseUrl}/orders/${order.id}.json`, {
+      const res = await fetch(`${firebaseUrl}/orders/${order.id}.json`, {
         method: 'PUT',
         body: JSON.stringify(order)
       });
+      if (!res.ok) {
+        showError(`❌ Buyurtma bazaga yozilmadi (HTTP ${res.status}). Firebase Rules ni tekshiring!`);
+        throw new Error("Write failed");
+      }
     } else {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(ordersMap));
       channel.postMessage({ type: 'SYNC' });
@@ -609,7 +595,6 @@
     }
   }
 
-  // --- OFITSIANTNI CHAQIRISH ---
   async function callWaiter() {
     const btn = document.getElementById('callBtn');
     btn.disabled = true;
@@ -651,7 +636,6 @@
     }
   }
 
-  // --- NAVIGATSIYA VA STOL ---
   function switchView(view) {
     currentView = view;
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -692,7 +676,6 @@
     document.getElementById('tableBadge').textContent = `${currentTable}-stol`;
   }
 
-  // --- MENYU VA SAVATCHA ---
   function renderCategories() {
     const cats = ['Barchasi', ...new Set(MENU.map(m => m.category))];
     document.getElementById('categories').innerHTML = cats.map(c => `
@@ -779,17 +762,20 @@
       time: new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })
     };
 
-    cart = {};
-    await writeOrder(order);
-
-    btn.disabled = false;
-    btn.textContent = "✅ Buyurtma berish";
-    renderMenu();
-    renderCartBar();
-    showToast(`✅ <strong>Buyurtmangiz oshxonaga yuborildi!</strong><br>Holatini tepada kuzatishingiz mumkin.`);
+    try {
+      await writeOrder(order);
+      cart = {};
+      renderMenu();
+      renderCartBar();
+      showToast(`✅ <strong>Buyurtma oshxonaga yuborildi!</strong>`);
+    } catch (e) {
+      showToast(`❌ <strong>Xatolik!</strong> Buyurtma ketmadi.`, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✅ Buyurtma berish";
+    }
   }
 
-  // --- MIJOZ STATUSINI KO'RSATISH ---
   function renderMyOrders() {
     const orders = Object.values(ordersMap)
       .filter(o => o.table === currentTable)
@@ -826,7 +812,6 @@
     }).join('');
   }
 
-  // --- OSHXONA / OFITSIANT (KDS) ---
   function renderCalls() {
     const calls = Object.values(callsMap).sort((a, b) => b.id - a.id);
     document.getElementById('callsContainer').innerHTML = calls.map(c => `
@@ -882,7 +867,6 @@
     }).join('');
   }
 
-  // --- QR KODLAR ---
   function renderQRCodes() {
     const baseUrl = window.location.origin + window.location.pathname;
     let html = '';
@@ -911,21 +895,19 @@
     renderCartBar();
   }
 
-  // Lokal tablar sinxronizatsiyasi (Firebase ulanmagan payt uchun)
   channel.onmessage = () => {
     if (!firebaseUrl) {
-      handleIncomingOrders(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
-      handleIncomingCalls(JSON.parse(localStorage.getItem(CALLS_KEY) || '{}'));
+      syncOrdersState(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+      syncCallsState(JSON.parse(localStorage.getItem(CALLS_KEY) || '{}'));
     }
   };
   window.addEventListener('storage', (e) => {
     if (!firebaseUrl && (e.key === STORAGE_KEY || e.key === CALLS_KEY)) {
-      handleIncomingOrders(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
-      handleIncomingCalls(JSON.parse(localStorage.getItem(CALLS_KEY) || '{}'));
+      syncOrdersState(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+      syncCallsState(JSON.parse(localStorage.getItem(CALLS_KEY) || '{}'));
     }
   });
 
-  // Ishga tushirish
   initTableSelect();
   renderCategories();
   renderMenu();
